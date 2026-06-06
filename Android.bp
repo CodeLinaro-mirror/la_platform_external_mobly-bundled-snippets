@@ -26,6 +26,7 @@ android_test {
     ],
     manifest: "src/main/AndroidManifest.xml",
     sdk_version: "current",
+    min_sdk_version: "30",
 }
 
 android_library {
@@ -45,4 +46,7 @@ android_library {
     manifest: "src/main/AndroidManifest.xml",
     sdk_version: "current",
     min_sdk_version: "30",
+    lint: {
+        baseline_filename: "lint-baseline.xml",
+    },
 }
