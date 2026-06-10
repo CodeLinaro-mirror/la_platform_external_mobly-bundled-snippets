@@ -29,6 +29,16 @@ android_test {
     min_sdk_version: "30",
 }
 
+// Generate a library manifest by stripping android:label from the main manifest.
+// This prevents manifest merger conflicts in downstream snippets that statically
+// link this library and define their own labels.
+genrule {
+    name: "mobly-bundled-snippets-lib-manifest",
+    srcs: ["src/main/AndroidManifest.xml"],
+    out: ["AndroidManifestLib.xml"],
+    cmd: "sed 's/\\(<application.*\\)android:label=\"[^\"]*\"/\\1/g' $(in) > $(out)",
+}
+
 android_library {
     name: "mobly-bundled-snippets-lib",
     static_libs: [
@@ -43,7 +53,7 @@ android_library {
     srcs: [
         "src/main/**/*.java",
     ],
-    manifest: "src/main/AndroidManifest.xml",
+    manifest: ":mobly-bundled-snippets-lib-manifest",
     sdk_version: "current",
     min_sdk_version: "30",
     lint: {
