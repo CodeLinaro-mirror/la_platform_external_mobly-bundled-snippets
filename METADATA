@@ -7,14 +7,14 @@ description: "Mobly Bundled Snippets is a set of Snippets to allow Mobly tests t
 third_party {
   license_type: NOTICE
   last_upgrade_date {
-    year: 2025
-    month: 12
-    day: 30
+    year: 2026
+    month: 6
+    day: 10
   }
   homepage: "https://github.com/google/mobly-bundled-snippets"
   identifier {
     type: "Git"
     value: "https://github.com/google/mobly-bundled-snippets"
-    version: "8390be0632dc92a344a389d623de2e31dd9df7bb"
+    version: "d3d38b5faee50fbdd90dc5ae851a08214be07857"
   }
 }
